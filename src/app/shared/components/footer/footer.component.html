@@ -1,0 +1,17 @@
+<footer class="footer">
+  <div class="container inner">
+    <div class="club">
+      <h2>Join Our Club, Get 15% Off For Your Birthday</h2>
+      <p class="note">© 2023 Modimal. All Rights Reserved.</p>
+    </div>
+
+    @for (col of columns; track col.title) {
+      <div class="col">
+        <h2>{{ col.title }}</h2>
+        @for (link of col.links; track link) {
+          <a routerLink="/shop">{{ link }}</a>
+        }
+      </div>
+    }
+  </div>
+</footer>

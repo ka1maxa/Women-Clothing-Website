@@ -1,0 +1,50 @@
+.promo {
+  background: var(--primary-600);
+  color: var(--white);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  padding: 4px 0;
+}
+
+.header {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  line-height: 1;
+
+  small {
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+}
+
+.menu {
+  display: flex;
+  gap: 40px;
+
+  a:hover { color: var(--primary-600); }
+}
+
+.actions {
+  display: flex;
+  gap: 24px;
+
+  a.active { color: var(--primary-600); }
+}
+
+@media (max-width: 900px) {
+  .menu { display: none; }
+}

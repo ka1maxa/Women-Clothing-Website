@@ -1,0 +1,18 @@
+<div class="promo">Enjoy Free Shipping On All Orders</div>
+
+<header class="header container">
+  <a routerLink="/shop" class="logo">modimal<small>women clothing</small></a>
+
+  <nav class="menu">
+    @for (link of links; track link.label) {
+      <a [routerLink]="link.path">{{ link.label }}</a>
+    }
+  </nav>
+
+  <div class="actions">
+    <a routerLink="/shop" aria-label="Search"><mat-icon>search</mat-icon></a>
+    <a routerLink="/auth" routerLinkActive="active" aria-label="Account"><mat-icon>person</mat-icon></a>
+    <a routerLink="/favourites" routerLinkActive="active" aria-label="Favourites"><mat-icon>favorite_border</mat-icon></a>
+    <a routerLink="/cart" routerLinkActive="active" aria-label="Cart"><mat-icon>shopping_bag</mat-icon></a>
+  </div>
+</header>

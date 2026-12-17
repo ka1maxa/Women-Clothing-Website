@@ -1,0 +1,31 @@
+.footer {
+  background: var(--gray-404040);
+  color: var(--white);
+  padding: 48px 0;
+  margin-top: 64px;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 32px;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  h2 { margin-bottom: 8px; }
+  a:hover { color: var(--primary-50); }
+}
+
+.note {
+  font-size: 12px;
+  margin-top: 32px;
+}
+
+@media (max-width: 768px) {
+  .inner { grid-template-columns: 1fr 1fr; }
+  .club { grid-column: 1 / -1; }
+}
