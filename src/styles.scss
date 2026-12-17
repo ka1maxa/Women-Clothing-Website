@@ -4,7 +4,6 @@
   --primary-50: #D1D9CF;
   --primary-25: #F0F2EF;
   --black: #0C0C0C;
-  --gray-202020: #202020;
   --gray-404040: #404040;
   --gray-606060: #606060;
   --gray-cbcbcb: #CBCBCB;
@@ -24,10 +23,8 @@ body {
 }
 
 a { color: inherit; text-decoration: none; }
-
 h1 { font-size: 32px; font-weight: 600; line-height: 1.4; margin: 0; }
 h2 { font-size: 20px; font-weight: 700; line-height: 1.4; margin: 0; }
-
 .container { padding: 0 var(--page-padding); }
 
 @media (max-width: 768px) {
