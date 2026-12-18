@@ -1,1 +1,75 @@
-<h1>Product</h1>
+@if (product(); as p) {
+  <section class="product">
+    <div class="photo">
+      <img [src]="p.image" [alt]="p.name" />
+    </div>
+
+    <div class="details">
+      <a routerLink="/shop" class="back">&larr; Shop All</a>
+      <h1>{{ p.name }}</h1>
+      <p class="price">${{ p.price }}</p>
+      <p class="description">{{ p.description }}</p>
+
+      <form [formGroup]="form" (ngSubmit)="addToCart()" novalidate>
+        <h2>Colors</h2>
+        <div class="chips">
+          @for (c of p.colors; track c) {
+            <button
+              type="button"
+              class="chip"
+              [class.selected]="form.controls.color.value === c"
+              (click)="choose('color', c)"
+            >{{ c }}</button>
+          }
+        </div>
+        @if (form.controls.color.touched && form.controls.color.invalid) {
+          <small class="err">Please choose a color</small>
+        }
+
+        <h2>Size</h2>
+        <div class="chips">
+          @for (s of p.sizes; track s) {
+            <button
+              type="button"
+              class="chip"
+              [class.selected]="form.controls.size.value === s"
+              (click)="choose('size', s)"
+            >{{ s }}</button>
+          }
+        </div>
+        @if (form.controls.size.touched && form.controls.size.invalid) {
+          <small class="err">Please choose a size</small>
+        }
+
+        <h2>Quantity</h2>
+        <div class="qty">
+          <button type="button" (click)="changeQuantity(-1)" aria-label="Decrease">-</button>
+          <span>{{ form.controls.quantity.value }}</span>
+          <button type="button" (click)="changeQuantity(1)" aria-label="Increase">+</button>
+        </div>
+
+        <div class="buttons">
+          <button type="submit" class="btn">Add To Bag</button>
+          <button
+            type="button"
+            class="heart"
+            [class.active]="favourites.isFavourite(p.id)"
+            (click)="favourites.toggle(p.id)"
+            aria-label="Add to wish list"
+          >
+            <mat-icon>{{ favourites.isFavourite(p.id) ? 'favorite' : 'favorite_border' }}</mat-icon>
+          </button>
+        </div>
+
+        @if (added()) {
+          <p class="success">Added to your bag. <a routerLink="/cart">View bag</a></p>
+        }
+      </form>
+    </div>
+  </section>
+} @else {
+  <section class="not-found">
+    <h1>Product not found</h1>
+    <a routerLink="/shop">Back to Shop All</a>
+  </section>
+}
