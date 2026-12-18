@@ -3,10 +3,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ProductService } from '../../core/services/product.service';
 import { ProductCardComponent } from '../../shared/components/product-card/product-card.component';
-
+import { HighlightDirective } from '../../shared/directives/highlight.directive';
+import { AutofocusDirective } from '../../shared/directives/autofocus.directive';
 @Component({
   selector: 'app-shop',
-  imports: [ReactiveFormsModule, ProductCardComponent],
+  imports: [ReactiveFormsModule, ProductCardComponent, HighlightDirective, AutofocusDirective],
   templateUrl: './shop.component.html',
   styleUrl: './shop.component.scss',
 })

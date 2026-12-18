@@ -1,8 +1,9 @@
 <section class="shop">
-  <input
+<input
     class="search"
     type="search"
     placeholder="Search"
+    appAutofocus
     [formControl]="search"
   />
 
@@ -10,7 +11,7 @@
     <aside class="filters">
       <h2>Filters</h2>
       @for (c of categories; track c) {
-        <label class="option">
+        <label class="option" appHighlight>
           <input type="radio" name="category" [value]="c" [formControl]="category" />
           {{ c }}
         </label>

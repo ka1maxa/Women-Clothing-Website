@@ -48,3 +48,23 @@
 @media (max-width: 900px) {
   .menu { display: none; }
 }
+.actions {
+  align-items: center;
+}
+
+.hello {
+  font-size: 14px;
+  color: var(--gray-606060);
+}
+
+.logout {
+  border: 1px solid var(--primary-600);
+  background: none;
+  color: var(--primary-600);
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 12px;
+  cursor: pointer;
+
+  &:hover { background: var(--primary-600); color: var(--white); }
+}

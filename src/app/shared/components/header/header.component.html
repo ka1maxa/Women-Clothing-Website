@@ -10,6 +10,8 @@
   </nav>
 
   <div class="actions">
+    <span *appIfLoggedIn class="hello">Hi, {{ auth.user()?.name }}</span>
+    <button *appIfLoggedIn type="button" class="logout" (click)="auth.logout()">Log out</button>
     <a routerLink="/shop" aria-label="Search"><mat-icon>search</mat-icon></a>
     <a routerLink="/auth" routerLinkActive="active" aria-label="Account"><mat-icon>person</mat-icon></a>
     <a routerLink="/favourites" routerLinkActive="active" aria-label="Favourites"><mat-icon>favorite_border</mat-icon></a>
