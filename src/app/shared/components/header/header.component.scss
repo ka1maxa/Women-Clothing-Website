@@ -10,14 +10,16 @@
 
 .header {
   height: 80px;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
+  gap: 24px;
 }
 
 .logo {
   display: flex;
   flex-direction: column;
+  width: fit-content;
   font-size: 28px;
   font-weight: 700;
   letter-spacing: 4px;
@@ -33,41 +35,21 @@
 
 .menu {
   display: flex;
-  gap: 40px;
+  gap: clamp(16px, 2.8vw, 40px);
+  white-space: nowrap;
 
   a:hover { color: var(--primary-600); }
 }
 
 .actions {
   display: flex;
-  gap: 24px;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
 
   a.active { color: var(--primary-600); }
 }
 
-@media (max-width: 900px) {
-  .menu { display: none; }
-}
-.actions {
-  align-items: center;
-}
-
-.hello {
-  font-size: 14px;
-  color: var(--gray-606060);
-}
-
-.logout {
-  border: 1px solid var(--primary-600);
-  background: none;
-  color: var(--primary-600);
-  font: inherit;
-  font-size: 12px;
-  padding: 4px 12px;
-  cursor: pointer;
-
-  &:hover { background: var(--primary-600); color: var(--white); }
-}
 .with-badge {
   position: relative;
   display: inline-flex;
@@ -87,4 +69,20 @@
   font-weight: 600;
   line-height: 18px;
   text-align: center;
+}
+
+.icon-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  color: inherit;
+
+  &:hover { color: var(--primary-600); }
+}
+
+@media (max-width: 900px) {
+  .header { grid-template-columns: 1fr auto; }
+  .menu { display: none; }
 }

@@ -8,7 +8,7 @@
   --gray-606060: #606060;
   --gray-cbcbcb: #CBCBCB;
   --white: #FFFFFF;
-  --page-padding: 108px;
+  --page-padding: clamp(20px, 7.5vw, 108px);
 }
 
 * { box-sizing: border-box; }

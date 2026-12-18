@@ -1,7 +1,7 @@
 <div class="promo">Enjoy Free Shipping On All Orders</div>
 
 <header class="header container">
-  <a routerLink="/shop" class="logo">modimal<small>women clothing</small></a>
+  <a routerLink="/shop" [queryParams]="{ search: 1 }" aria-label="Search"><mat-icon>search</mat-icon></a>
 
   <nav class="menu">
     @for (link of links; track link.label) {
@@ -10,11 +10,8 @@
   </nav>
 
   <div class="actions">
-    <span *appIfLoggedIn class="hello">Hi, {{ auth.user()?.name }}</span>
-    <button *appIfLoggedIn type="button" class="logout" (click)="auth.logout()">Log out</button>
-
     <a routerLink="/shop" aria-label="Search"><mat-icon>search</mat-icon></a>
-    <a routerLink="/auth" routerLinkActive="active" aria-label="Account"><mat-icon>person</mat-icon></a>
+    <a routerLink="/auth" routerLinkActive="active" aria-label="Account"><mat-icon>person_outline</mat-icon></a>
 
     <a routerLink="/favourites" routerLinkActive="active" class="with-badge" aria-label="Favourites">
       <mat-icon>favorite_border</mat-icon>
@@ -29,5 +26,9 @@
         <span class="badge">{{ cart.count() }}</span>
       }
     </a>
+
+    <button *appIfLoggedIn type="button" class="icon-btn" (click)="auth.logout()" aria-label="Log out" title="Log out">
+      <mat-icon>logout</mat-icon>
+    </button>
   </div>
 </header>

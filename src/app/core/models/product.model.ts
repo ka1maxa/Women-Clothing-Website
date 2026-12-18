@@ -8,6 +8,9 @@ export interface Product {
   colors: string[];
   swatches: string[];
   sizes: string[];
+  fabric: string;
+  inStock: boolean;
+  sold: number;
   description: string;
   isNew: boolean;
 }

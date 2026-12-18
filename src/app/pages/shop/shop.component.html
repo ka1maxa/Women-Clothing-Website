@@ -1,32 +1,81 @@
-<section class="shop">
-<input
-    class="search"
-    type="search"
-    placeholder="Search"
-    appAutofocus
-    [formControl]="search"
-  />
+<nav class="breadcrumb">
+  <a routerLink="/shop">Home</a>
+  <span>/</span>
+  <strong>Shop All</strong>
+</nav>
 
-  <div class="layout">
-    <aside class="filters">
-      <h2>Filters</h2>
-      @for (c of categories; track c) {
-        <label class="option" appHighlight>
-          <input type="radio" name="category" [value]="c" [formControl]="category" />
-          {{ c }}
-        </label>
-      }
-    </aside>
+@if (searchOpen()) {
+  <input class="search" type="search" placeholder="Search" appAutofocus [formControl]="search" />
+  <p class="count">{{ filtered().length }} {{ filtered().length === 1 ? 'item' : 'items' }}</p>
+} @else {
+  <div class="hero">
+    <img src="/images/shop-hero.jpg" alt="Shop All" />
+  </div>
+}
 
-    <div class="results">
-      <p class="count">{{ filtered().length }} {{ filtered().length === 1 ? 'item' : 'items' }}</p>
-      <div class="grid">
-        @for (p of filtered(); track p.id) {
-          <app-product-card [product]="p" />
-        } @empty {
-          <p>No products found.</p>
+<div class="layout">
+  <aside class="filters">
+    <h1>Filters</h1>
+
+    @if (chips().length) {
+      <div class="chips">
+        @for (chip of chips(); track chip.key + chip.value) {
+          <span class="chip">
+            {{ chip.label }}
+            <button type="button" (click)="toggle(chip.key, chip.value)" aria-label="Remove filter">
+              <mat-icon>close</mat-icon>
+            </button>
+          </span>
         }
       </div>
+
+      <div class="actions">
+        <button type="button" class="clear" (click)="clearAll()">Clear All Filters</button>
+        <button type="button" class="apply" (click)="results.scrollIntoView({ behavior: 'smooth' })">
+          Applied Filters
+        </button>
+      </div>
+    }
+
+    @for (g of groups; track g.key) {
+      <section class="group" [class.open]="isOpen(g.key)">
+        <button type="button" class="group-head" (click)="toggleOpen(g.key)" [attr.aria-expanded]="isOpen(g.key)">
+          <span>{{ g.title }}</span>
+          <mat-icon>{{ isOpen(g.key) ? 'remove' : 'add' }}</mat-icon>
+        </button>
+
+        @if (isOpen(g.key)) {
+          <div class="options">
+            @for (o of g.options; track o.value) {
+              <label class="option" appHighlight>
+                <input
+                  type="checkbox"
+                  [checked]="isSelected(g.key, o.value)"
+                  (change)="toggle(g.key, o.value)"
+                />
+                @if (o.swatch) {
+                  <span class="dot" [style.background]="o.swatch"></span>
+                }
+                {{ o.label }}
+              </label>
+            }
+          </div>
+        }
+      </section>
+    }
+  </aside>
+
+  <div class="results" #results>
+    <div class="grid">
+      @for (p of visible(); track p.id) {
+        <app-product-card [product]="p" />
+      } @empty {
+        <p class="empty">No products found.</p>
+      }
     </div>
+
+    @if (visible().length < filtered().length) {
+      <button type="button" class="more" (click)="loadMore()">Load More</button>
+    }
   </div>
-</section>
+</div>

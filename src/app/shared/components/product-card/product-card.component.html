@@ -1,20 +1,34 @@
 <article class="card">
-  <a [routerLink]="['/product', product().id]" class="image">
-    <img [src]="product().image" [alt]="product().name" loading="lazy" />
-  </a>
+  <div class="media">
+    <a [routerLink]="['/product', product().id]" class="image">
+      <img [src]="product().image" [alt]="product().name" loading="lazy" />
+    </a>
 
-  <button
-    type="button"
-    class="heart"
-    [class.active]="favourites.isFavourite(product().id)"
-    (click)="favourites.toggle(product().id)"
-    aria-label="Add to wish list"
-  >
-    <mat-icon>{{ favourites.isFavourite(product().id) ? 'favorite' : 'favorite_border' }}</mat-icon>
-  </button>
+    @if (product().isNew) {
+      <span class="new">New</span>
+    }
 
-  <div class="info">
-    <a [routerLink]="['/product', product().id]" class="name">{{ product().name }}</a>
-    <span class="price">${{ product().price }}</span>
+    <button
+      type="button"
+      class="heart"
+      [class.active]="favourites.isFavourite(product().id)"
+      (click)="favourites.toggle(product().id)"
+      aria-label="Add to wish list"
+    >
+      <mat-icon>{{ favourites.isFavourite(product().id) ? 'favorite' : 'favorite_border' }}</mat-icon>
+    </button>
+  </div>
+
+  <a [routerLink]="['/product', product().id]" class="name">{{ product().name }}</a>
+
+  <div class="row">
+    <span>{{ product().subtitle }}</span>
+    <strong>${{ product().price }}</strong>
+  </div>
+
+  <div class="swatches">
+    @for (c of product().swatches; track c) {
+      <span class="dot" [style.background]="c"></span>
+    }
   </div>
 </article>
