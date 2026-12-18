@@ -1,0 +1,87 @@
+@if (placedOrder(); as order) {
+  <section class="result">
+    <h1>Payment Successful</h1>
+    <p>Thank you for choosing Modimal. Your order #{{ order.id }} has been placed.</p>
+    <p class="muted">Total paid: ${{ order.total }}</p>
+    <a routerLink="/shop" class="btn">Continue Shopping</a>
+  </section>
+} @else if (!hasItems()) {
+  <section class="result">
+    <h1>Your shopping bag is empty</h1>
+    <a routerLink="/shop" class="btn">Discover Modimal</a>
+  </section>
+} @else {
+  <section class="checkout">
+    <h1>Checkout</h1>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="columns">
+        <div formGroupName="address" class="block">
+          <h2>Billing address</h2>
+          @for (f of fields; track f.name) {
+            <div class="field">
+              <input type="text" [placeholder]="f.placeholder" [formControlName]="f.name" />
+              @if (show('address.' + f.name)) {
+                <small class="err">{{ f.error }}</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div formGroupName="payment" class="block">
+          <h2>Payment</h2>
+          <p class="muted">Please choose your payment method</p>
+
+          <div class="chips">
+            @for (m of methods; track m) {
+              <button
+                type="button"
+                class="chip"
+                [class.selected]="form.controls.payment.controls.method.value === m"
+                (click)="selectMethod(m)"
+              >{{ m }}</button>
+            }
+          </div>
+          @if (show('payment.method')) {
+            <small class="err">Please choose a payment method</small>
+          }
+
+          <div class="field">
+            <input type="text" placeholder="Card number (16 digits)" formControlName="cardNumber" maxlength="19" />
+            @if (show('payment.cardNumber')) {
+              <small class="err">Card number must contain 16 digits</small>
+            }
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <input type="text" placeholder="MM" formControlName="expiryMonth" maxlength="2" />
+              @if (show('payment.expiryMonth')) {
+                <small class="err">Month 1-12</small>
+              }
+            </div>
+            <div class="field">
+              <input type="text" placeholder="YYYY" formControlName="expiryYear" maxlength="4" />
+              @if (show('payment.expiryYear')) {
+                <small class="err">Year 2026-2045</small>
+              }
+            </div>
+            <div class="field">
+              <input type="password" placeholder="CVV" formControlName="securityCode" maxlength="4" />
+              @if (show('payment.securityCode')) {
+                <small class="err">3-4 digits</small>
+              }
+            </div>
+          </div>
+
+          <div class="total">
+            <span>Total</span>
+            <strong>${{ total() }}</strong>
+          </div>
+
+          <button type="submit" class="btn">Pay And Place Order</button>
+        </div>
+      </div>
+    </form>
+  </section>
+}

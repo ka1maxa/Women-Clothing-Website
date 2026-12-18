@@ -31,5 +31,11 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./pages/cart/cart.component').then(m => m.CartComponent),
   },
+  {
+    path: 'checkout',
+    title: 'Checkout | Modimal',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/checkout/checkout.component').then(m => m.CheckoutComponent),
+  },
   { path: '**', redirectTo: 'shop' },
 ];
