@@ -1,70 +1,136 @@
 @if (product(); as p) {
+  <nav class="breadcrumb">
+    <a routerLink="/shop">Home</a>
+    <span>/</span>
+    <a routerLink="/shop" class="green">{{ p.category }}</a>
+    <span>/</span>
+    <strong>{{ p.detailName ?? p.name }}</strong>
+  </nav>
+
   <section class="product">
-    <div class="photo">
-      <img [src]="p.image" [alt]="p.name" />
+    <div class="media" [class.no-thumbs]="!gallery().length">
+      @if (gallery().length) {
+        <div class="thumbs">
+          @for (g of gallery(); track g) {
+            <button type="button" class="thumb" [class.active]="g === mainImage()" (click)="activeImage.set(g)">
+              <img [src]="g" [alt]="p.name" />
+            </button>
+          }
+        </div>
+      }
+
+      <div class="photo">
+        <img [src]="mainImage()" [alt]="p.name" />
+      </div>
     </div>
 
-    <div class="details">
-      <a routerLink="/shop" class="back">&larr; Shop All</a>
-      <h1>{{ p.name }}</h1>
-      <p class="price">${{ p.price }}</p>
-      <p class="description">{{ p.description }}</p>
+    <div class="info">
+      <h1>{{ p.detailName ?? p.name }}</h1>
+      <p class="desc">{{ p.description }}</p>
 
       <form [formGroup]="form" (ngSubmit)="addToCart()" novalidate>
-        <h2>Colors</h2>
-        <div class="chips">
-          @for (c of p.colors; track c) {
-            <button
-              type="button"
-              class="chip"
-              [class.selected]="form.controls.color.value === c"
-              (click)="choose('color', c)"
-            >{{ c }}</button>
+        <div class="block">
+          <span class="label">Colors</span>
+          <div class="swatches">
+            @for (c of p.colors; track c; let i = $index) {
+              <button
+                type="button"
+                class="swatch"
+                [class.selected]="form.controls.color.value === c"
+                [style.background]="p.swatches[i]"
+                [attr.aria-label]="c"
+                [title]="c"
+                (click)="chooseColor(c)"
+              ></button>
+            }
+          </div>
+          @if (form.controls.color.touched && form.controls.color.invalid) {
+            <small class="err">Please choose a color</small>
           }
         </div>
-        @if (form.controls.color.touched && form.controls.color.invalid) {
-          <small class="err">Please choose a color</small>
-        }
 
-        <h2>Size</h2>
-        <div class="chips">
-          @for (s of p.sizes; track s) {
-            <button
-              type="button"
-              class="chip"
-              [class.selected]="form.controls.size.value === s"
-              (click)="choose('size', s)"
-            >{{ s }}</button>
+        <div class="size-block">
+          <div class="guide-row">
+            <button type="button" class="guide" (click)="showGuide.set(!showGuide())">Size Guide</button>
+          </div>
+
+          @if (showGuide()) {
+            <table class="guide-table">
+              <thead>
+                <tr><th>Size</th><th>US</th></tr>
+              </thead>
+              <tbody>
+                @for (g of sizeGuide; track g.size) {
+                  <tr><td>{{ g.size }}</td><td>{{ g.us }}</td></tr>
+                }
+              </tbody>
+            </table>
           }
-        </div>
-        @if (form.controls.size.touched && form.controls.size.invalid) {
-          <small class="err">Please choose a size</small>
-        }
 
-        <h2>Quantity</h2>
-        <div class="qty">
-          <button type="button" (click)="changeQuantity(-1)" aria-label="Decrease">-</button>
-          <span>{{ form.controls.quantity.value }}</span>
-          <button type="button" (click)="changeQuantity(1)" aria-label="Increase">+</button>
-        </div>
+          <select formControlName="size" class="select">
+            <option value="" disabled>Size</option>
+            @for (s of p.sizes; track s) {
+              <option [value]="s">{{ s }}</option>
+            }
+          </select>
+          @if (form.controls.size.touched && form.controls.size.invalid) {
+            <small class="err">Please choose a size</small>
+          }
 
-        <div class="buttons">
-          <button type="submit" class="btn">Add To Bag</button>
-          <button
-            type="button"
-            class="heart"
-            [class.active]="favourites.isFavourite(p.id)"
-            (click)="favourites.toggle(p.id)"
-            aria-label="Add to wish list"
-          >
-            <mat-icon>{{ favourites.isFavourite(p.id) ? 'favorite' : 'favorite_border' }}</mat-icon>
-          </button>
+          <button type="submit" class="btn">Add To Cart</button>
         </div>
 
         @if (added()) {
           <p class="success">Added to your bag. <a routerLink="/cart">View bag</a></p>
         }
+
+        <div class="extras">
+          <span class="extra"><mat-icon>local_shipping</mat-icon> Easy Return</span>
+          <button type="button" class="extra" (click)="favourites.toggle(p.id)">
+            <mat-icon>{{ favourites.isFavourite(p.id) ? 'favorite' : 'favorite_border' }}</mat-icon>
+            {{ favourites.isFavourite(p.id) ? 'In Wish List' : 'Add To Wish List' }}
+          </button>
+        </div>
       </form>
+    </div>
+  </section>
+
+  <section class="details">
+    <div class="accordion">
+      @for (item of accordion(); track item.key) {
+        <div class="item" [class.open]="isOpen(item.key)">
+          <button type="button" class="item-head" (click)="toggleItem(item.key)" [attr.aria-expanded]="isOpen(item.key)">
+            <span>{{ item.title }}</span>
+            <mat-icon>{{ isOpen(item.key) ? 'remove' : 'add' }}</mat-icon>
+          </button>
+          @if (isOpen(item.key)) {
+            <div class="item-body">
+              @for (line of item.lines; track line) {
+                <p>{{ line }}</p>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="fabric">
+      <h2>{{ p.fabric }}</h2>
+      <p>{{ fabricText() }}</p>
+      <div class="tags">
+        @for (t of tags; track t) {
+          <span class="tag">{{ t }}</span>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2>You May Also Like</h2>
+    <div class="grid">
+      @for (r of related(); track r.id) {
+        <app-product-card [product]="r" />
+      }
     </div>
   </section>
 } @else {

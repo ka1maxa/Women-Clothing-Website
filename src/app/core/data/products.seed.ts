@@ -7,6 +7,8 @@ const SKY = '#7DB9E8';
 const SAGE = '#748C70';
 const OLIVE = '#8B9A1B';
 const RUST = '#C8702A';
+const RED = '#C00000';
+const WHITE = '#FFFFFF';  
 const NAVY = '#1B3A8C';
 
 const SIZES = ['XS', 'S', 'M', 'L', 'XL'];

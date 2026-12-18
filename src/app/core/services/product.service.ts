@@ -3,7 +3,7 @@ import { StorageService } from './storage.service';
 import { Product } from '../models/product.model';
 import { PRODUCTS_SEED } from '../data/products.seed';
 
-const SEED_VERSION = 11;
+const SEED_VERSION = 12;
 
 @Injectable({ providedIn: 'root' })
 export class ProductService {
