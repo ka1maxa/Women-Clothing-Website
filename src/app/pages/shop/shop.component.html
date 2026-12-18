@@ -1,1 +1,31 @@
-<h1>Shop All</h1>
+<section class="shop">
+  <input
+    class="search"
+    type="search"
+    placeholder="Search"
+    [formControl]="search"
+  />
+
+  <div class="layout">
+    <aside class="filters">
+      <h2>Filters</h2>
+      @for (c of categories; track c) {
+        <label class="option">
+          <input type="radio" name="category" [value]="c" [formControl]="category" />
+          {{ c }}
+        </label>
+      }
+    </aside>
+
+    <div class="results">
+      <p class="count">{{ filtered().length }} {{ filtered().length === 1 ? 'item' : 'items' }}</p>
+      <div class="grid">
+        @for (p of filtered(); track p.id) {
+          <app-product-card [product]="p" />
+        } @empty {
+          <p>No products found.</p>
+        }
+      </div>
+    </div>
+  </div>
+</section>

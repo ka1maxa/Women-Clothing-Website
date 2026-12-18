@@ -1,1 +1,105 @@
-<h1>Log In</h1>
+<section class="auth">
+  <div class="photo"></div>
+
+  <div class="panel">
+    @if (auth.user(); as user) {
+      <h1>Welcome, {{ user.name }}</h1>
+      <p class="muted">You are logged in as {{ user.email }}</p>
+      <button class="btn" type="button" (click)="logout()">Log Out</button>
+    } @else {
+      <h1>{{ mode() === 'login' ? 'Log In' : 'Create Account' }}</h1>
+
+      @if (mode() === 'login') {
+        <form [formGroup]="loginForm" (ngSubmit)="submitLogin()" novalidate>
+          <div class="field">
+            <input type="email" placeholder="Email" formControlName="email" />
+            @if (loginForm.controls.email.touched && loginForm.controls.email.invalid) {
+              <small class="err">Enter a valid email address</small>
+            }
+          </div>
+
+          <div class="field">
+            <input
+              [type]="showPassword() ? 'text' : 'password'"
+              placeholder="Password"
+              formControlName="password"
+            />
+            <button type="button" class="eye" (click)="showPassword.set(!showPassword())" aria-label="Show password">
+              <mat-icon>{{ showPassword() ? 'visibility' : 'visibility_off' }}</mat-icon>
+            </button>
+            @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+              <small class="err">Password must be at least 6 characters</small>
+            }
+          </div>
+
+          @if (error()) {
+            <p class="err">{{ error() }}</p>
+          }
+
+          <button class="btn" type="submit">Log In</button>
+        </form>
+
+        <p class="switch">
+          New To Modimal?
+          <button type="button" class="link" (click)="setMode('register')">Create An Account</button>
+        </p>
+      } @else {
+        <form [formGroup]="registerForm" (ngSubmit)="submitRegister()" novalidate>
+          <div class="field">
+            <input type="text" placeholder="Full name" formControlName="name" />
+            @if (registerForm.controls.name.touched && registerForm.controls.name.invalid) {
+              <small class="err">Name must be at least 2 characters</small>
+            }
+          </div>
+
+          <div class="field">
+            <input type="email" placeholder="Email" formControlName="email" />
+            @if (registerForm.controls.email.touched && registerForm.controls.email.invalid) {
+              <small class="err">Enter a valid email address</small>
+            }
+          </div>
+
+          <div class="field">
+            <input
+              [type]="showPassword() ? 'text' : 'password'"
+              placeholder="Password"
+              formControlName="password"
+            />
+            <button type="button" class="eye" (click)="showPassword.set(!showPassword())" aria-label="Show password">
+              <mat-icon>{{ showPassword() ? 'visibility' : 'visibility_off' }}</mat-icon>
+            </button>
+            @if (registerForm.controls.password.touched && registerForm.controls.password.invalid) {
+              <small class="err">Password must be at least 6 characters</small>
+            }
+          </div>
+
+          <div class="field">
+            <input type="password" placeholder="Confirm password" formControlName="confirm" />
+            @if (registerForm.controls.confirm.touched && registerForm.hasError('mismatch')) {
+              <small class="err">Passwords do not match</small>
+            }
+          </div>
+
+          <label class="terms">
+            <input type="checkbox" formControlName="terms" />
+            I agree to the terms &amp; conditions and privacy policy
+          </label>
+          @if (registerForm.controls.terms.touched && registerForm.controls.terms.invalid) {
+            <small class="err">You must accept the terms</small>
+          }
+
+          @if (error()) {
+            <p class="err">{{ error() }}</p>
+          }
+
+          <button class="btn" type="submit">Register</button>
+        </form>
+
+        <p class="switch">
+          Already have an account?
+          <button type="button" class="link" (click)="setMode('login')">Log In</button>
+        </p>
+      }
+    }
+  </div>
+</section>

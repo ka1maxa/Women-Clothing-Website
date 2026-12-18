@@ -1,0 +1,20 @@
+<article class="card">
+  <a [routerLink]="['/product', product().id]" class="image">
+    <img [src]="product().image" [alt]="product().name" loading="lazy" />
+  </a>
+
+  <button
+    type="button"
+    class="heart"
+    [class.active]="favourites.isFavourite(product().id)"
+    (click)="favourites.toggle(product().id)"
+    aria-label="Add to wish list"
+  >
+    <mat-icon>{{ favourites.isFavourite(product().id) ? 'favorite' : 'favorite_border' }}</mat-icon>
+  </button>
+
+  <div class="info">
+    <a [routerLink]="['/product', product().id]" class="name">{{ product().name }}</a>
+    <span class="price">${{ product().price }}</span>
+  </div>
+</article>

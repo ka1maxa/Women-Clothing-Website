@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth-guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'shop', pathMatch: 'full' },
@@ -21,11 +22,13 @@ export const routes: Routes = [
   {
     path: 'favourites',
     title: 'My Wish List | Modimal',
+    canActivate: [authGuard],
     loadComponent: () => import('./pages/favourites/favourites.component').then(m => m.FavouritesComponent),
   },
   {
     path: 'cart',
     title: 'Shopping Bag | Modimal',
+    canActivate: [authGuard],
     loadComponent: () => import('./pages/cart/cart.component').then(m => m.CartComponent),
   },
   { path: '**', redirectTo: 'shop' },
