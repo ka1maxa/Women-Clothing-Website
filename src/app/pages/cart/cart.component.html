@@ -1,1 +1,49 @@
-<h1>Shopping Bag</h1>
+<section class="cart">
+  <h1>Shopping Bag</h1>
+
+  @if (lines().length) {
+    <div class="layout">
+      <div class="lines">
+        @for (l of lines(); track l.item.productId + l.item.size + l.item.color) {
+          <article class="line">
+            <a [routerLink]="['/product', l.product.id]" class="thumb">
+              <img [src]="l.product.image" [alt]="l.product.name" />
+            </a>
+
+            <div class="info">
+              <a [routerLink]="['/product', l.product.id]" class="name">{{ l.product.name }}</a>
+              <p class="meta">{{ l.item.color }} / {{ l.item.size }}</p>
+              <p class="meta">${{ l.product.price }}</p>
+
+              <div class="qty">
+                <button type="button" (click)="changeQuantity(l, -1)" [disabled]="l.item.quantity === 1" aria-label="Decrease">-</button>
+                <span>{{ l.item.quantity }}</span>
+                <button type="button" (click)="changeQuantity(l, 1)" aria-label="Increase">+</button>
+              </div>
+            </div>
+
+            <div class="side">
+              <strong>${{ l.total }}</strong>
+              <button type="button" class="remove" (click)="remove(l)" aria-label="Remove">
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+
+      <aside class="summary">
+        <h2>Order Summary</h2>
+        <div class="row"><span>Subtotal</span><span>${{ subtotal() }}</span></div>
+        <div class="row"><span>Shipping</span><span>Free</span></div>
+        <div class="row total"><span>Total</span><span>${{ subtotal() }}</span></div>
+        <a routerLink="/checkout" class="btn">Checkout</a>
+      </aside>
+    </div>
+  } @else {
+    <p class="empty">
+      Your shopping bag is empty.
+      <a routerLink="/shop">Discover Modimal</a>
+    </p>
+  }
+</section>

@@ -1,1 +1,14 @@
-<h1>My Wish List</h1>
+<section class="wishlist">
+  <h1>My Wish List</h1>
+  <p class="count">{{ items().length }} {{ items().length === 1 ? 'item' : 'items' }}</p>
+
+  @if (items().length) {
+    <div class="grid">
+      @for (p of items(); track p.id) {
+        <app-product-card [product]="p" />
+      }
+    </div>
+  } @else {
+    <p class="empty">Your wish list is empty. <a routerLink="/shop">Discover Modimal</a></p>
+  }
+</section>

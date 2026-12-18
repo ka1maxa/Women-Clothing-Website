@@ -1,0 +1,16 @@
+.wishlist { padding-top: 24px; text-align: center; }
+
+.count { color: var(--gray-606060); margin: 8px 0 32px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  text-align: left;
+}
+
+.empty a { color: var(--primary-600); text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+}
