@@ -1,16 +1,46 @@
 import { Product } from '../models/product.model';
 
-const img = (n: number) => `https://picsum.photos/seed/modimal${n}/392/540`;
+const img = (name: string) => `/images/${name}.jpg`;
+
+const BLACK = '#0C0C0C';
+const SKY = '#7DB9E8';
+const SAGE = '#748C70';
+const OLIVE = '#8B9A1B';
+const RUST = '#C8702A';
+const NAVY = '#1B3A8C';
+
+const DESCRIPTION =
+  'Versatile and universally flattering, our wrap blouse can be tied, draped, snapped and wrapped multiple ways.';
 
 export const PRODUCTS_SEED: Product[] = [
-  { id: 1, name: 'Wrap Top', price: 68, category: 'Tops', image: img(1), colors: ['Ivory', 'Sage'], sizes: ['XS', 'S', 'M', 'L'], description: 'Versatile and universally flattering, our wrap blouse can be tied, draped, snapped and wrapped multiple ways.' },
-  { id: 2, name: 'High Waist Trousers', price: 89, category: 'Pants', image: img(2), colors: ['Black', 'Sand'], sizes: ['S', 'M', 'L', 'XL'], description: 'Tailored high waist trousers with a relaxed straight leg.' },
-  { id: 3, name: 'Linen Shirt', price: 65, category: 'Shirts', image: img(3), colors: ['White', 'Sage'], sizes: ['S', 'M', 'L', 'XL'], description: 'Breathable linen shirt made from sustainably sourced flax.' },
-  { id: 4, name: 'Summer Dress', price: 120, category: 'Dresses', image: img(4), colors: ['Sage', 'Black'], sizes: ['XS', 'S', 'M'], description: 'Lightweight midi dress with a flowing silhouette.' },
-  { id: 5, name: 'Plus Size Cardigan', price: 99, category: 'Plus Size', image: img(5), colors: ['Oat', 'Charcoal'], sizes: ['XL', '2XL', '3XL'], description: 'Soft knit cardigan designed for comfort and layering.' },
-  { id: 6, name: 'Silk Blouse', price: 135, category: 'Tops', image: img(6), colors: ['Ivory', 'Black'], sizes: ['XS', 'S', 'M', 'L'], description: 'Organic silk blouse with a lustrous finish.' },
-  { id: 7, name: 'Cashmere Sweater', price: 210, category: 'Knitwear', image: img(7), colors: ['Camel', 'Grey'], sizes: ['S', 'M', 'L'], description: 'Good Cashmere Standard certified sweater.' },
-  { id: 8, name: 'Wide Leg Pants', price: 95, category: 'Pants', image: img(8), colors: ['Black', 'Stone'], sizes: ['S', 'M', 'L', 'XL'], description: 'Wide leg pants with an elastic back waist for all-day comfort.' },
-  { id: 9, name: 'Plus Size Dress', price: 130, category: 'Plus Size', image: img(9), colors: ['Sage', 'Navy'], sizes: ['XL', '2XL', '3XL'], description: 'Flattering wrap dress cut for a fuller figure.' },
-  { id: 10, name: 'Cotton Tee', price: 35, category: 'Tops', image: img(10), colors: ['White', 'Black', 'Sage'], sizes: ['XS', 'S', 'M', 'L', 'XL'], description: 'Everyday tee made from certified organic cotton.' },
+  {
+    id: 1, name: 'Chill Wrap Top', subtitle: 'Turn It Up Top', price: 160, category: 'Tops',
+    image: img('chill-wrap-top'), colors: ['Olive'], swatches: [OLIVE],
+    sizes: ['XS', 'S', 'M', 'L', 'XL'], description: DESCRIPTION, isNew: false,
+  },
+  {
+    id: 2, name: 'Essential T-Shirt', subtitle: 'Turn It Up T-Shirt', price: 95, category: 'T-Shirts',
+    image: img('essential-tshirt'), colors: ['Black', 'Sky', 'Sage'], swatches: [BLACK, SKY, SAGE],
+    sizes: ['XS', 'S', 'M', 'L', 'XL'], description: 'Everyday tee made from soft, certified organic cotton.', isNew: true,
+  },
+  {
+    id: 3, name: 'Shirt Dress', subtitle: 'Turn It Up Dress', price: 245, category: 'Dresses',
+    image: img('shirt-dress'), colors: ['Black', 'Sky', 'Sage'], swatches: [BLACK, SKY, SAGE],
+    sizes: ['XS', 'S', 'M', 'L', 'XL'], description: 'A relaxed shirt dress with a flowing silhouette and a side slit.', isNew: false,
+  },
+  {
+    id: 4, name: 'Rule Zip Jacket', subtitle: 'Turn It Up Jacket', price: 199, category: 'Jackets',
+    image: img('rule-zip-jacket'), colors: ['Olive', 'Rust'], swatches: [OLIVE, RUST],
+    sizes: ['XS', 'S', 'M', 'L', 'XL'], description: 'A lightweight zip jacket with a clean, tailored fit.', isNew: false,
+  },
+  {
+    id: 5, name: 'New Age Linen', subtitle: 'Turn It Up Pants', price: 180, category: 'Pants',
+    image: img('new-age-linen'), colors: ['Black', 'Navy', 'Sage'], swatches: [BLACK, NAVY, SAGE],
+    sizes: ['XS', 'S', 'M', 'L', 'XL'], description: 'High waist linen pants with pleats and a relaxed leg.', isNew: false,
+  },
+  {
+    id: 6, name: 'Boss Pullover', subtitle: 'Turn It Up Pullover', price: 280, category: 'Knitwear',
+    image: img('boss-pullover'), colors: ['Black', 'Sage'], swatches: [BLACK, SAGE],
+    sizes: ['XS', 'S', 'M', 'L', 'XL'], description: 'A soft ribbed V-neck pullover for everyday layering.', isNew: true,
+  },
 ];
