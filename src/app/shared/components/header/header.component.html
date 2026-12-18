@@ -12,9 +12,22 @@
   <div class="actions">
     <span *appIfLoggedIn class="hello">Hi, {{ auth.user()?.name }}</span>
     <button *appIfLoggedIn type="button" class="logout" (click)="auth.logout()">Log out</button>
+
     <a routerLink="/shop" aria-label="Search"><mat-icon>search</mat-icon></a>
     <a routerLink="/auth" routerLinkActive="active" aria-label="Account"><mat-icon>person</mat-icon></a>
-    <a routerLink="/favourites" routerLinkActive="active" aria-label="Favourites"><mat-icon>favorite_border</mat-icon></a>
-    <a routerLink="/cart" routerLinkActive="active" aria-label="Cart"><mat-icon>shopping_bag</mat-icon></a>
+
+    <a routerLink="/favourites" routerLinkActive="active" class="with-badge" aria-label="Favourites">
+      <mat-icon>favorite_border</mat-icon>
+      @if (favourites.count() > 0) {
+        <span class="badge">{{ favourites.count() }}</span>
+      }
+    </a>
+
+    <a routerLink="/cart" routerLinkActive="active" class="with-badge" aria-label="Cart">
+      <mat-icon>shopping_bag</mat-icon>
+      @if (cart.count() > 0) {
+        <span class="badge">{{ cart.count() }}</span>
+      }
+    </a>
   </div>
 </header>
