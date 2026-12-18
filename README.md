@@ -1,59 +1,31 @@
-# WomenClothingWebsite
+# Modimal — Women Clothing Website
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.2.
+Angular project built from a Figma design (modimal women clothing store).
 
-## Development server
+## Pages
 
-To start a local development server, run:
+1. **Auth** (`/auth`) — Log in and Register with form validation
+2. **Shop All** (`/shop`) — product grid, search and category filter
+3. **Product Details** (`/product/:id`) — size, color and quantity form, add to bag
+4. **Wish List** (`/favourites`) — saved products (login required)
+5. **Shopping Bag + Checkout** (`/cart`, `/checkout`) — quantities, totals, address and payment form (login required)
+
+## Topics covered
+
+- **Directives** — custom `appHighlight`, `appAutofocus` and structural `*appIfLoggedIn`; built-in `@if`, `@for`
+- **Services** — `AuthService`, `ProductService`, `CartService`, `FavouritesService`, `OrderService`, `StorageService`
+- **Routing and navigation** — lazy loaded routes, route params, route guard (`authGuard`), return URL after login, page titles
+- **Forms and user-initiated data** — Reactive Forms with validators (login, register, product options, checkout), data created by the user (accounts, cart, favourites, orders) is saved in `localStorage`
+
+## Data
+
+No data is hard-coded in the templates. Products live in `src/app/core/data/products.seed.ts` and are copied to `localStorage` on first launch. Users, cart, favourites and orders are stored in `localStorage` through `StorageService`.
+
+## Run locally
 
 ```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Open http://localhost:4200
