@@ -3,7 +3,7 @@
   align-items: center;
   gap: 12px;
   height: 40px;
-  margin: 24px 0 8px;
+  margin: 32px 0 0;
   font-size: 14px;
 
   a, span { color: var(--gray-606060); }
@@ -11,10 +11,18 @@
   strong { font-weight: 400; }
 }
 
+// full-bleed banner, the whole two-photo image like in Figma (1440 x 655)
 .hero {
-  margin: 8px calc(var(--page-padding) * -1) 48px;
+  width: 100vw;
+  margin: 48px 0 48px calc(50% - 50vw);
 
-  img { display: block; width: 100%; height: auto; }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1440 / 655;
+    object-fit: cover;
+  }
 }
 
 .search {
@@ -166,4 +174,5 @@
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; }
   .grid { gap: 24px 16px; }
+  .hero { margin-top: 24px; margin-bottom: 24px; }
 }

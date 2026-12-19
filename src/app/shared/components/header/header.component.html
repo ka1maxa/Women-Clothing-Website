@@ -1,7 +1,7 @@
 <div class="promo">Enjoy Free Shipping On All Orders</div>
 
 <header class="header container">
-  <a routerLink="/shop" [queryParams]="{ search: 1 }" aria-label="Search"><mat-icon>search</mat-icon></a>
+  <a routerLink="/shop" class="logo">modimal<small>women clothing</small></a>
 
   <nav class="menu">
     @for (link of links; track link.label) {
@@ -10,7 +10,7 @@
   </nav>
 
   <div class="actions">
-    <a routerLink="/shop" aria-label="Search"><mat-icon>search</mat-icon></a>
+    <a routerLink="/shop" [queryParams]="{ search: 1 }" aria-label="Search"><mat-icon>search</mat-icon></a>
     <a routerLink="/auth" routerLinkActive="active" aria-label="Account"><mat-icon>person_outline</mat-icon></a>
 
     <a routerLink="/favourites" routerLinkActive="active" [class.filled]="favourites.count() > 0" aria-label="Favourites">

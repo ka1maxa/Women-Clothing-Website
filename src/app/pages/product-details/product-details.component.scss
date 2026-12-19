@@ -20,10 +20,11 @@
   align-items: start;
 }
 
+// same proportions as Figma: thumbnails + scroll 173 / photo 427 (of 600)
 .media {
   display: grid;
-  grid-template-columns: 141px minmax(0, 1fr);
-  gap: 32px;
+  grid-template-columns: 28.833% 71.167%;
+  align-items: start;
 
   &.no-thumbs { grid-template-columns: minmax(0, 1fr); }
 }
@@ -32,14 +33,14 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-height: 512px;
-  overflow-y: auto;
+  aspect-ratio: 173 / 512;
+  overflow-y: scroll;
   scrollbar-width: thin;
 }
 
 .thumb {
   flex: none;
-  width: 125px;
+  width: 72.25%;
   aspect-ratio: 125 / 160;
   padding: 0;
   border: 2px solid transparent;
@@ -58,19 +59,21 @@
   img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 }
 
+.no-thumbs .photo { aspect-ratio: 600 / 720; }
+
 .info {
   display: flex;
   flex-direction: column;
   gap: 24px;
 
-  h1 { font-size: 32px; font-weight: 600; line-height: 45px; margin: 0; }
+  h1 { font-size: clamp(32px, 2.2vw, 40px); font-weight: 600; line-height: 1.4; margin: 0; }
   form { display: flex; flex-direction: column; gap: 24px; }
 }
 
 .desc {
   margin: 8px 0 0;
-  font-size: 16px;
-  line-height: 32px;
+  font-size: clamp(16px, 1.1vw, 19px);
+  line-height: 2;
   text-transform: capitalize;
 }
 
@@ -91,7 +94,7 @@
   &.selected { outline: 2px solid var(--primary-600); outline-offset: 2px; }
 }
 
-.size-block { display: flex; flex-direction: column; gap: 0; }
+.size-block { display: flex; flex-direction: column; }
 
 .guide-row { display: flex; justify-content: flex-end; height: 40px; }
 
@@ -254,7 +257,5 @@ button.extra { cursor: pointer; &:hover { color: var(--primary-600); } }
 
 @media (max-width: 900px) {
   .product, .details { grid-template-columns: 1fr; }
-  .media { grid-template-columns: 100px minmax(0, 1fr); gap: 16px; }
-  .thumb { width: 84px; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 }

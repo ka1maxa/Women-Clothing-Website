@@ -2,6 +2,7 @@ import { Product } from '../models/product.model';
 
 const img = (name: string) => `/images/${name}.jpg`;
 
+
 const BLACK = '#0C0C0C';
 const SKY = '#7DB9E8';
 const SAGE = '#748C70';
@@ -15,8 +16,11 @@ const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
 
 export const PRODUCTS_SEED: Product[] = [
   {
-    id: 1, name: 'Chill Wrap Top', subtitle: 'Turn It Up Top', price: 160, category: 'Tops',
-    image: img('chill-wrap-top'), colors: ['Yellow'], swatches: [OLIVE], sizes: SIZES,
+    id: 1, name: 'Chill Wrap Top', detailName: 'Wrap Top', subtitle: 'Turn It Up Top', price: 160, category: 'Top + Blouses',
+    image: img('chill-wrap-top'),
+    detailImage: img('chill-wrap-top'),
+    gallery: [img('chill-wrap-top'), img('chill-wrap-top'), img('chill-wrap-top'), img('chill-wrap-top')],
+    colors: ['Red', 'White'], swatches: [RED, WHITE], sizes: SIZES,
     fabric: 'Silk', inStock: true, sold: 120, isNew: false,
     description: 'Versatile and universally flattering, our wrap blouse can be tied, draped, snapped and wrapped multiple ways.',
   },
