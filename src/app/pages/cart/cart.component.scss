@@ -1,5 +1,8 @@
-.cart { padding: 32px var(--page-padding) 64px; }
-
+.cart {
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 32px var(--page-padding) 64px;
+}
 .top {
   display: flex;
   align-items: center;

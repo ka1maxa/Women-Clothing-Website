@@ -23,5 +23,5 @@ export class App {
   );
 
   // cart and checkout pages use their own minimal layout (logo only)
-  readonly minimal = computed(() => /^\/(cart|checkout)/.test(this.url()));
+    readonly minimal = computed(() => /^\/cart/.test(this.url()));
 }

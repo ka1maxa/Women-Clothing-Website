@@ -8,7 +8,7 @@
   --gray-606060: #606060;
   --gray-cbcbcb: #CBCBCB;
   --white: #FFFFFF;
-  --page-padding: clamp(20px, 7.5vw, 108px);
+  --page-padding: clamp(20px, 7.5vw, 126px);
 }
 
 * { box-sizing: border-box; }
@@ -25,7 +25,12 @@ body {
 a { color: inherit; text-decoration: none; }
 h1 { font-size: 32px; font-weight: 600; line-height: 1.4; margin: 0; }
 h2 { font-size: 20px; font-weight: 700; line-height: 1.4; margin: 0; }
-.container { padding: 0 var(--page-padding); }
+
+.container {
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 0 var(--page-padding);
+}
 
 @media (max-width: 768px) {
   :root { --page-padding: 20px; }
