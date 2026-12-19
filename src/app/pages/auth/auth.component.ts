@@ -30,7 +30,14 @@ export class AuthComponent {
 
   readonly mode = signal<'login' | 'register'>('login');
   readonly error = signal('');
+  readonly info = signal('');
   readonly showPassword = signal(false);
+
+  readonly socials = [
+    { name: 'Apple', icon: '/images/apple.png' },
+    { name: 'Google', icon: '/images/google.png' },
+    { name: 'Facebook', icon: '/images/facebook.png' },
+  ];
 
   readonly loginForm = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
@@ -51,9 +58,21 @@ export class AuthComponent {
   setMode(mode: 'login' | 'register'): void {
     this.mode.set(mode);
     this.error.set('');
+    this.info.set('');
+  }
+
+  forgot(): void {
+    this.error.set('');
+    this.info.set('Password reset is not available in this demo. Please create a new account.');
+  }
+
+  social(name: string): void {
+    this.error.set('');
+    this.info.set(`${name} sign in is not available in this demo.`);
   }
 
   submitLogin(): void {
+    this.info.set('');
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
       return;
@@ -63,6 +82,7 @@ export class AuthComponent {
   }
 
   submitRegister(): void {
+    this.info.set('');
     if (this.registerForm.invalid) {
       this.registerForm.markAllAsTouched();
       return;

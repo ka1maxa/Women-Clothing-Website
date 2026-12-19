@@ -50,4 +50,16 @@ export const PRODUCTS_SEED: Product[] = [
     fabric: 'Cashmere', inStock: true, sold: 260, isNew: true,
     description: 'A soft ribbed V-neck pullover for everyday layering.',
   },
+  {
+    id: 7, name: 'Casual Wild Leg', subtitle: 'Turn It Up Pants', price: 130, category: 'Pants',
+    image: img('casual-wild-leg'), colors: ['Black', 'Green'], swatches: [BLACK, SAGE], sizes: SIZES,
+    fabric: 'Cotton', inStock: true, sold: 180, isNew: false,
+    description: 'Wide leg pants with a comfortable high waist and a relaxed fit.',
+  },
+  {
+    id: 8, name: 'Essential Dress', subtitle: 'Turn It Up Dress', price: 195, category: 'Plus Size',
+    image: img('essential-dress'), colors: ['Black', 'Green'], swatches: [BLACK, SAGE], sizes: ['1X', '2X', '3X'],
+    fabric: 'Cotton', inStock: true, sold: 95, isNew: false,
+    description: 'A dress that embodies success. Our best-selling dress designed to be fitted through the body.',
+  },
 ];

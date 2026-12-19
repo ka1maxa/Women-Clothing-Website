@@ -1,5 +1,9 @@
-<app-header />
-<main class="container">
+@if (!minimal()) {
+  <app-header />
+}
+<main [class.container]="!minimal()">
   <router-outlet />
 </main>
-<app-footer />
+@if (!minimal()) {
+  <app-footer />
+}

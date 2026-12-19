@@ -13,11 +13,8 @@
     <a routerLink="/shop" aria-label="Search"><mat-icon>search</mat-icon></a>
     <a routerLink="/auth" routerLinkActive="active" aria-label="Account"><mat-icon>person_outline</mat-icon></a>
 
-    <a routerLink="/favourites" routerLinkActive="active" class="with-badge" aria-label="Favourites">
-      <mat-icon>favorite_border</mat-icon>
-      @if (favourites.count() > 0) {
-        <span class="badge">{{ favourites.count() }}</span>
-      }
+    <a routerLink="/favourites" routerLinkActive="active" [class.filled]="favourites.count() > 0" aria-label="Favourites">
+      <mat-icon>{{ favourites.count() > 0 ? 'favorite' : 'favorite_border' }}</mat-icon>
     </a>
 
     <a routerLink="/cart" routerLinkActive="active" class="with-badge" aria-label="Cart">

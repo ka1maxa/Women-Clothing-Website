@@ -1,5 +1,7 @@
 <section class="auth">
-  <div class="photo"></div>
+  <div class="photo">
+    <img src="/images/login.jpg" alt="Modimal" />
+  </div>
 
   <div class="panel">
     @if (auth.user(); as user) {
@@ -32,12 +34,26 @@
             }
           </div>
 
+          <button type="button" class="link forgot" (click)="forgot()">Forgot Your Password?</button>
+
           @if (error()) {
             <p class="err">{{ error() }}</p>
+          }
+          @if (info()) {
+            <p class="note">{{ info() }}</p>
           }
 
           <button class="btn" type="submit">Log In</button>
         </form>
+
+        <p class="or">Or</p>
+        <div class="social">
+          @for (s of socials; track s.name) {
+            <button type="button" (click)="social(s.name)" [attr.aria-label]="s.name">
+              <img [src]="s.icon" [alt]="s.name" />
+            </button>
+          }
+        </div>
 
         <p class="switch">
           New To Modimal?

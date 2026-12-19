@@ -1,29 +1,31 @@
 .auth {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  padding-top: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
 }
 
-.photo {
-  min-height: 600px;
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 600 / 837;
+  object-fit: cover;
   background: var(--primary-25);
 }
 
 .panel {
-  max-width: 392px;
-  width: 100%;
+  width: min(392px, 100%);
   margin: 0 auto;
-  padding-top: 80px;
+  padding-top: 124px;
   text-align: center;
 
-  h1 { margin-bottom: 32px; }
+  h1 { margin-bottom: 40px; }
 }
 
 form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   text-align: left;
 }
 
@@ -47,12 +49,14 @@ form {
 .eye {
   position: absolute;
   top: 8px;
-  right: 8px;
+  right: 12px;
   border: none;
   background: none;
   cursor: pointer;
   padding: 0;
   color: var(--gray-606060);
+
+  mat-icon { font-size: 20px; width: 20px; height: 20px; }
 }
 
 .terms {
@@ -65,6 +69,7 @@ form {
 }
 
 .err { color: #b3261e; font-size: 12px; margin: 0; }
+.note { color: var(--gray-606060); font-size: 12px; margin: 0; }
 .muted { color: var(--gray-606060); margin-bottom: 24px; }
 
 .btn {
@@ -75,25 +80,47 @@ form {
   font: inherit;
   font-size: 14px;
   cursor: pointer;
-  margin-top: 8px;
+  margin-top: 16px;
 
   &:hover { background: var(--primary); }
 }
 
 .panel > .btn { width: 100%; }
 
-.switch { margin-top: 24px; }
-
 .link {
   border: none;
   background: none;
-  color: var(--primary-600);
+  color: var(--primary);
   font: inherit;
   cursor: pointer;
   padding: 0;
 
   &:hover { text-decoration: underline; }
 }
+
+.forgot { align-self: flex-start; margin-top: 12px; }
+
+.or { margin: 32px 0 16px; }
+
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+
+  button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+  }
+
+  img { display: block; width: 100%; height: 100%; object-fit: contain; }
+}
+
+.switch { margin-top: 32px; }
 
 @media (max-width: 900px) {
   .auth { grid-template-columns: 1fr; }
